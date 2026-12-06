@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AeoChat } from "@/components/AeoChat";
 import { AEO } from "@/lib/aeo";
 import { STEPS } from "@/lib/steps";
@@ -8,6 +8,28 @@ import { STEPS } from "@/lib/steps";
 export function Guide() {
   const [active, setActive] = useState(1);
   const [done, setDone] = useState<Record<number, boolean[]>>({});
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("lgg-progress");
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (saved.done) setDone(saved.done);
+        if (saved.active) setActive(saved.active);
+      }
+    } catch {}
+    setLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (loaded) localStorage.setItem("lgg-progress", JSON.stringify({ done, active }));
+  }, [done, active, loaded]);
+
+  const totalItems = STEPS.reduce((n, s) => n + s.checklist.length, 0);
+  const doneItems = Object.values(done).reduce((n, l) => n + l.filter(Boolean).length, 0);
+  const pct = Math.round((doneItems / totalItems) * 100);
+
   const step = useMemo(() => STEPS.find((s) => s.id === active) ?? STEPS[0], [active]);
 
   function toggleCheck(stepId: number, idx: number) {
@@ -37,6 +59,13 @@ export function Guide() {
           Free AEO audit
         </a>
       </header>
+
+      <div className="progress" aria-label={`Progress ${pct}%`}>
+        <div className="progress-bar" style={{ width: `${pct}%` }} />
+        <span className="progress-label">
+          {doneItems}/{totalItems} tasks done · {pct}%
+        </span>
+      </div>
 
       <div className="grid">
         <section className="panel">
@@ -109,7 +138,7 @@ export function Guide() {
         <a href={AEO.repo} target="_blank" rel="noreferrer">
           DealPatrol/AI-Business-Workforce
         </a>
-        ). Free tools only — no paid APIs in this app.
+        ). Free tools only: the chat uses a free, keyless AI endpoint and falls back to built-in answers.
       </p>
     </div>
   );

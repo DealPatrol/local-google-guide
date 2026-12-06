@@ -43,7 +43,14 @@ export function AeoChat({ stepId }: { stepId: number }) {
       const res = await fetch("/api/aeo-chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, stepId }),
+        body: JSON.stringify({
+          message,
+          stepId,
+          history: msgs
+            .slice(1)
+            .filter((m) => !m.text.startsWith("Switched to step"))
+            .map((m) => ({ role: m.role === "user" ? "user" : "assistant", content: m.text })),
+        }),
       });
       const data = await res.json();
       setMsgs((m) => [...m, { role: "bot", text: data.reply ?? data.error ?? "No reply" }]);

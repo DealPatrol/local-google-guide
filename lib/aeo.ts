@@ -21,7 +21,7 @@ export function replyTo(message: string, stepId: number): string {
   }
 
   if (q.includes("price") || q.includes("cost") || q.includes("how much")) {
-    return `${BASE}\n\nKevin's review reactivation commonly lands $297–$497/mo per client.\nFront Porch Growth AI Answer Guarantee is $297/mo month-to-month after the free audit (${AEO.audit}). Elite bundles receptionist + AEO. Details: ${AEO.aiSearch}`;
+    return `${BASE}\n\nKevin charges about $300/mo per client for Google review reactivation (one early client paid $500 setup + $300/mo). He recommends doing your first client or two free for practice.\nFront Porch Growth AI-search plans: ${AEO.aiSearch}`;
   }
 
   if (q.includes("chatgpt") || q.includes("perplexity") || q.includes("gemini") || q.includes("ai overview") || q.includes("aeo") || q.includes("geo")) {

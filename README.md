@@ -1,21 +1,20 @@
 # Local Google Guide
 
-Guided 5-step app from **The Koerner Office Ep. #356** (Kevin Patrick) — *He Makes $25K/Month From Google Reviews*.
+Guided 5-step app from **The Koerner Office Ep. #356** (Kevin Patrick) — *He Makes $25K/Month From Google Reviews*, plus Cole's Front Porch Growth **AEO chat**.
 
-Wired to Cole's **Front Porch Growth / AEO Visibility** product (`frontporchgrowth.com`, repo `DealPatrol/AI-Business-Workforce`) via an on-page AEO chat that helps with each step and links to the free [Are you the answer?](https://frontporchgrowth.com/are-you-the-answer) audit.
-
-## The 5 steps (from the episode)
+## The 5 steps (from the episode, ~44:02–47:07)
 
 1. Get a Gmail account and become a Google Local Guide.
-2. Start with businesses you already know — family member's company or a contractor you've hired.
-3. Offer to spotlight the business in a local Facebook group, then ask permission to share ideas for improving its online presence.
-4. Explain that the business may be missing reviews from satisfied past customers, and offer to help collect them (Google review reactivation).
-5. Join relevant community Facebook groups and build relationships with administrators so you can keep spotlighting local shops.
+2. Start with businesses you already know — a family member's company or a contractor you've hired.
+3. Offer to spotlight the business in a local Facebook group, then ask permission to share ideas for growing it.
+4. Explain that the business is probably missing reviews from happy past customers, and offer to collect them (Google review reactivation).
+5. Join community Facebook groups and partner with admins so you can keep spotlighting local businesses.
 
-## Stack
+Progress (checklists + current step) is saved in the browser (localStorage).
 
-- Next.js 15 (App Router)
-- Free tools only — AEO chat is rule-based (no API keys)
+## AEO chat
+
+`/api/aeo-chat` sends the question, the current step and recent history to a free, keyless AI endpoint (Pollinations, `text.pollinations.ai/openai`) with a Front Porch Growth AEO system prompt. If that is slow (>20s) or down, it falls back to the built-in rule-based answers in `lib/aeo.ts`. The response includes `source: "ai" | "fallback"`. No API keys are used or stored.
 
 ## Dev
 
@@ -23,7 +22,3 @@ Wired to Cole's **Front Porch Growth / AEO Visibility** product (`frontporchgrow
 npm install
 npm run dev
 ```
-
-## Deploy
-
-Connected to Vercel under Cole's projects team.

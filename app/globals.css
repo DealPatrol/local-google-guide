@@ -312,3 +312,7 @@ h1 {
   font-size: 13px;
   line-height: 1.5;
 }
+
+.progress{position:relative;height:28px;border-radius:999px;background:rgba(127,127,127,.15);margin:0 0 18px;overflow:hidden}
+.progress-bar{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#22c55e,#16a34a);transition:width .3s}
+.progress-label{position:relative;display:block;text-align:center;line-height:28px;font-size:13px;font-weight:600}
