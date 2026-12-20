@@ -11,14 +11,20 @@ export function AeoChat({ stepId }: { stepId: number }) {
   const [msgs, setMsgs] = useState<Msg[]>([
     {
       role: "bot",
-      text: `Front Porch Growth AEO chat ready.\nI'll walk Kevin's Local Google Guide steps with you and connect each one to AI-search visibility.\nYou're on step ${step.id}: ${step.title}\n\nFree audit: ${AEO.audit}`,
+      text: `Hi, I'm your coach for the 5 steps. Ask me for a script, what to charge, or what to do next.\nYou're on step ${step.id}: ${step.title}`,
     },
   ]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
-  const endRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const firstStep = useRef(true);
 
   useEffect(() => {
+    // Skip the first run so opening the page doesn't add a "switched" message.
+    if (firstStep.current) {
+      firstStep.current = false;
+      return;
+    }
     setMsgs((prev) => [
       ...prev,
       {
@@ -30,7 +36,9 @@ export function AeoChat({ stepId }: { stepId: number }) {
   }, [stepId]);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
+    // Scroll only the message list, never the whole page (scrollIntoView jumped visitors past the hero).
+    const el = listRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, [msgs]);
 
   async function send(text: string) {
@@ -65,12 +73,9 @@ export function AeoChat({ stepId }: { stepId: number }) {
     <div className="panel chat">
       <div className="chat-header">
         <div>
-          <h2>AEO chat · Front Porch Growth</h2>
+          <h2>Ask the coach</h2>
           <p className="sub" style={{ marginTop: 4 }}>
-            Wired to{" "}
-            <a href={AEO.audit} target="_blank" rel="noreferrer">
-              Are you the answer?
-            </a>
+            Stuck? Ask for a script, pricing, or your next move.
           </p>
         </div>
         <a className="btn ghost" href={AEO.aiSearch} target="_blank" rel="noreferrer">
@@ -86,13 +91,12 @@ export function AeoChat({ stepId }: { stepId: number }) {
         ))}
       </div>
 
-      <div className="chat-msgs">
+      <div className="chat-msgs" ref={listRef}>
         {msgs.map((m, i) => (
           <div key={i} className={`msg ${m.role}`}>
             {m.text}
           </div>
         ))}
-        <div ref={endRef} />
       </div>
 
       <form
@@ -105,8 +109,8 @@ export function AeoChat({ stepId }: { stepId: number }) {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask the AEO chat…"
-          aria-label="Message AEO chat"
+          placeholder="Ask the coach…"
+          aria-label="Message the coach"
         />
         <button className="btn primary" type="submit" disabled={busy}>
           {busy ? "…" : "Send"}

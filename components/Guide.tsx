@@ -47,17 +47,25 @@ export function Guide() {
     <div className="app">
       <header className="header">
         <div>
-          <span className="badge">Ep. #356 · Local Google Guide</span>
-          <h1>Copy Kevin's 5 steps. Ship your first review client.</h1>
+          <span className="badge">Free 5-step playbook · No cold calls</span>
+          <h1>Land your first Google review client without cold calling.</h1>
           <p className="sub">
-            From The Koerner Office with Kevin Patrick — land a ~$300/mo Google review
-            reactivation client with nothing but Gmail. AEO chat on the right is Front Porch
-            Growth ({AEO.product}).
+            Start with businesses you already know, help them first with a free Facebook spotlight, then offer
+            to bring in the Google reviews their happy customers never left. Kevin Patrick charges about
+            $300/month per client for this. All you need is a Gmail account.
           </p>
+          <ul className="promise">
+            <li>Five short steps with a checklist for each</li>
+            <li>Your progress saves in this browser</li>
+            <li>A coach on the right for scripts and next moves</li>
+          </ul>
         </div>
-        <a className="btn primary" href={AEO.audit} target="_blank" rel="noreferrer">
-          Free AEO audit
-        </a>
+        <div className="hero-cta">
+          <a className="btn primary" href="#tracker">
+            Start step 1
+          </a>
+          <p className="hero-note">Free. No signup.</p>
+        </div>
       </header>
 
       <div className="progress" aria-label={`Progress ${pct}%`}>
@@ -67,7 +75,7 @@ export function Guide() {
         </span>
       </div>
 
-      <div className="grid">
+      <div className="grid" id="tracker">
         <section className="panel">
           <div className="steps">
             {STEPS.map((s) => {
@@ -134,11 +142,12 @@ export function Guide() {
       </div>
 
       <p className="footer">
-        Source: Apple Podcasts Ep. #356. AEO product lives at frontporchgrowth.com (repo{" "}
-        <a href={AEO.repo} target="_blank" rel="noreferrer">
-          DealPatrol/AI-Business-Workforce
+        Source: The Koerner Office podcast, Ep. #356, with Kevin Patrick. Want to know if AI tools name your
+        shop?{" "}
+        <a href={AEO.audit} target="_blank" rel="noreferrer">
+          Take the free Front Porch Growth audit
         </a>
-        ). Free tools only: the chat uses a free, keyless AI endpoint and falls back to built-in answers.
+        . The coach uses a free AI service and falls back to built-in answers if it is slow.
       </p>
     </div>
   );
